@@ -1,0 +1,132 @@
+{
+  "summary": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0
+  },
+  "results": [
+    {
+      "name": "创建参数记录",
+      "passed": 1,
+      "message": "参数创建成功",
+      "data": {
+        "status": 200,
+        "response": {
+          "id": 1,
+          "message": "Parameter saved successfully"
+        }
+      },
+      "timestamp": "2026-05-15T12:33:30.651Z"
+    },
+    {
+      "name": "读取参数记录",
+      "passed": true,
+      "message": "参数读取正确",
+      "data": {
+        "status": 200,
+        "response": {
+          "id": 1,
+          "name": "测试参数_1778848410599",
+          "vocal_cord_tension": 0.6,
+          "airflow_speed": 0.7,
+          "f1_frequency": 500,
+          "f2_frequency": 1500,
+          "f3_frequency": 2500,
+          "created_at": "2026-05-15 12:33:30"
+        }
+      },
+      "timestamp": "2026-05-15T12:33:30.656Z"
+    },
+    {
+      "name": "列出所有参数",
+      "passed": true,
+      "message": "成功获取 1 条参数记录",
+      "data": {
+        "status": 200,
+        "count": 1
+      },
+      "timestamp": "2026-05-15T12:33:30.658Z"
+    },
+    {
+      "name": "存储语音样本",
+      "passed": 1,
+      "message": "样本存储成功",
+      "data": {
+        "status": 200,
+        "sampleId": 1
+      },
+      "timestamp": "2026-05-15T12:33:30.688Z"
+    },
+    {
+      "name": "列出所有样本",
+      "passed": true,
+      "message": "成功获取 1 条样本记录",
+      "data": {
+        "status": 200,
+        "count": 1
+      },
+      "timestamp": "2026-05-15T12:33:30.692Z"
+    },
+    {
+      "name": "音频数据完整性",
+      "passed": true,
+      "message": "音频数据完整存储",
+      "data": {
+        "hasAudioData": true,
+        "hasDuration": true,
+        "audioDataLength": 117600
+      },
+      "timestamp": "2026-05-15T12:33:30.692Z"
+    },
+    {
+      "name": "数据库文件存在",
+      "passed": true,
+      "message": "数据库文件已创建",
+      "data": {
+        "dbPath": "D:\\SOLO\\5月15日\\Y_041\\backend\\vocal_simulation.db",
+        "exists": true
+      },
+      "timestamp": "2026-05-15T12:33:30.692Z"
+    },
+    {
+      "name": "数据库文件非空",
+      "passed": true,
+      "message": "数据库大小: 128.00 KB",
+      "data": {
+        "size": 131072
+      },
+      "timestamp": "2026-05-15T12:33:30.692Z"
+    },
+    {
+      "name": "音频格式验证",
+      "passed": true,
+      "message": "音频格式编码解码正确",
+      "data": {
+        "float32Valid": true,
+        "rangeValid": true,
+        "encodedValid": true,
+        "decodeValid": true
+      },
+      "timestamp": "2026-05-15T12:33:30.694Z"
+    },
+    {
+      "name": "删除参数记录",
+      "passed": true,
+      "message": "参数删除成功",
+      "data": {
+        "status": 200
+      },
+      "timestamp": "2026-05-15T12:33:30.720Z"
+    },
+    {
+      "name": "删除样本记录",
+      "passed": true,
+      "message": "样本删除成功",
+      "data": {
+        "status": 200
+      },
+      "timestamp": "2026-05-15T12:33:30.749Z"
+    }
+  ],
+  "generatedAt": "2026-05-15T12:33:30.750Z"
+}

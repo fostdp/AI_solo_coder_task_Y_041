@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>声带振动与语音共振模拟</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>声带振动与语音共振模拟</h1>
+            <p>Vocal Cord Vibration & Speech Resonance Simulation</p>
+        </header>
+
+        <div class="main-content">
+            <div class="left-panel">
+                <div class="canvas-container">
+                    <h3>喉部与声道剖面图</h3>
+                    <canvas id="vocalTractCanvas" width="400" height="600"></canvas>
+                </div>
+            </div>
+
+            <div class="center-panel">
+                <div class="control-panel">
+                    <h3>参数控制</h3>
+                    
+                    <div class="control-group">
+                        <label>声带张力: <span id="tensionValue">0.5</span></label>
+                        <input type="range" id="tensionSlider" min="0.1" max="1.0" step="0.01" value="0.5">
+                    </div>
+
+                    <div class="control-group">
+                        <label>气流速度: <span id="airflowValue">0.5</span></label>
+                        <input type="range" id="airflowSlider" min="0.1" max="1.0" step="0.01" value="0.5">
+                    </div>
+
+                    <div class="control-group">
+                        <label>基频 (F0): <span id="f0Value">120</span> Hz</label>
+                        <input type="range" id="f0Slider" min="80" max="300" step="1" value="120">
+                    </div>
+
+                    <h4>共振峰频率</h4>
+                    
+                    <div class="control-group">
+                        <label>F1 (第一共振峰): <span id="f1Value">500</span> Hz</label>
+                        <input type="range" id="f1Slider" min="200" max="1000" step="10" value="500">
+                    </div>
+
+                    <div class="control-group">
+                        <label>F2 (第二共振峰): <span id="f2Value">1500</span> Hz</label>
+                        <input type="range" id="f2Slider" min="800" max="2500" step="10" value="1500">
+                    </div>
+
+                    <div class="control-group">
+                        <label>F3 (第三共振峰): <span id="f3Value">2500</span> Hz</label>
+                        <input type="range" id="f3Slider" min="2000" max="3500" step="10" value="2500">
+                    </div>
+
+                    <div class="button-group">
+                        <button id="startBtn" class="btn btn-primary">开始发声</button>
+                        <button id="stopBtn" class="btn btn-secondary">停止</button>
+                        <button id="saveParamsBtn" class="btn btn-success">保存参数</button>
+                        <button id="recordBtn" class="btn btn-warning">录制样本</button>
+                    </div>
+                </div>
+
+                <div class="visualization-panel">
+                    <h3>声门波形</h3>
+                    <canvas id="waveformCanvas" width="500" height="150"></canvas>
+                    
+                    <h3>频谱分析</h3>
+                    <canvas id="spectrumCanvas" width="500" height="150"></canvas>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <div class="saved-panel">
+                    <h3>保存的参数</h3>
+                    <div id="paramsList" class="list-container"></div>
+                </div>
+
+                <div class="samples-panel">
+                    <h3>语音样本</h3>
+                    <div id="samplesList" class="list-container"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="saveModal" class="modal">
+        <div class="modal-content">
+            <h3>保存参数</h3>
+            <input type="text" id="paramNameInput" placeholder="输入参数名称">
+            <div class="modal-buttons">
+                <button id="confirmSaveBtn" class="btn btn-primary">确认保存</button>
+                <button id="cancelSaveBtn" class="btn btn-secondary">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="modules/AudioCompressor.js"></script>
+    <script src="modules/VocalFold.js"></script>
+    <script src="modules/VocalTract.js"></script>
+    <script src="modules/AudioPipeline.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
